@@ -33,16 +33,27 @@ export default async function LayoutSistema({children}: {children:React.ReactNod
                 <div className="flex items-center gap-3 text-sm">
                     <Link href="/conta" className="hover:underline">
                     {usuario.nome} <span className="text-blue-200">
-                        ({usuario.role === "ADMIN"?:"Admin":"Técnico"})
+                        ({usuario.role === "ADMIN"?"Admin":"Técnico"})
                         </span>
                     </Link>
                     <form action={sair}>
-                        <button className="rounded border border-blue-200">({usuario.role ===})</button>
+                        <button className="rounded border border-blue-300 px-3 py-1 hover:bg-white">Sair</button>
                     </form>
                 </div>
             </div>
+            <nav className="bg-primaria">
+                <ul className="mx-auto flex max-w-6x1 flex-wrap gap-1 px-4">
+                    {links.map((link) => (
+                        <li key={link.href}>
+                            <Link href={link.href} className="block px-3 py-2 text-sm font-semibold hover:bg-white/15">
+                            {link.texto}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
         </header>
+        <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
         </>
-    )
-
+    );
 }
