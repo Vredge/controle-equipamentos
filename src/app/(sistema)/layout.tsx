@@ -33,7 +33,7 @@ export default async function LayoutSistema({children}: {children:React.ReactNod
                 <div className="flex items-center gap-3 text-sm">
                     <Link href="/conta" className="hover:underline">
                     {usuario.nome} <span className="text-blue-200">
-                        ({usuario.role === "ADMIN"?:"Admin":"Técnico"})
+                        ({usuario.role === "ADMIN"?"Admin":"Técnico"})
                         </span>
                     </Link>
                     <form action={sair}>
