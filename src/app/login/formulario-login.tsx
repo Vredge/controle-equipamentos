@@ -16,6 +16,8 @@ export function FormularioLogin() {
             <Campo rotulo="Senha">
                 <input name="senha" type="password" required autoComplete="current-password" className={classeCampo}></input>
             </Campo>
+            {erro && <Aviso tipo="erro">{erro}</Aviso>}
+            <BotaoEnviar className="w-full rounded-md bg-primaria px-4 py-2.5 fontsemibold text-white hover:bg-primaria-escura disabled:opacity-60">Entrar</BotaoEnviar>
         </form>
     );
 }

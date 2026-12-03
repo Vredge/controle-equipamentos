@@ -28,7 +28,7 @@ body {
 @theme {
   --cor-primaria: #1351b4;
   --cor-primaria-escura: #0c326f;
-  --cor-primaira-clara: #e8f0fc;
+  --cor-primaria-clara: #e8f0fc;
   --cor-fundo: #f4f6f9;
   --cor-texto: #1f2937;
 
@@ -44,7 +44,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cor-primaira);
+  outline: 2px solid var(--cor-primaria);
   outline-offset: 2px;
 }
 
