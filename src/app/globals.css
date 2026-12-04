@@ -26,25 +26,25 @@ body {
 } */
 
 @theme {
-  --cor-primaria: #1351b4;
-  --cor-primaria-escura: #0c326f;
-  --cor-primaria-clara: #e8f0fc;
-  --cor-fundo: #f4f6f9;
-  --cor-texto: #1f2937;
+  --color-primaria: #1351b4;
+  --color-primaria-escura: #0c326f;
+  --color-primaria-clara: #e8f0fc;
+  --color-fundo: #f4f6f9;
+  --color-texto: #1f2937;
 
-  --cor-borda: #d6dce5;
+  --color-borda: #d6dce5;
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 
 body {
-  background-color: var(--cor-fundo);
-  color: var(--cor-texto);
+  background-color: var(--color-fundo);
+  color: var(--color-texto);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cor-primaria);
+  outline: 2px solid var(--color-primaria);
   outline-offset: 2px;
 }
 
