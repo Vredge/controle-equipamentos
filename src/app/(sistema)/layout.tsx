@@ -20,8 +20,8 @@ export default async function LayoutSistema({children}: {children:React.ReactNod
     }
     return (
         <>
-        <header className="nao-imprimir bg-primaria-escura">
-            <div className="mx-auto flex max-w-6x1 flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <header className="nao-imprimir bg-primaria-escura text-white">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <Link href="/" className="leading-tight">
                 <span className="block text-[11px] uppercase tracking-wider text-blue-200">
                     Prefeitura Municipal de Bom Jardim - CTIC
@@ -42,7 +42,7 @@ export default async function LayoutSistema({children}: {children:React.ReactNod
                 </div>
             </div>
             <nav className="bg-primaria">
-                <ul className="mx-auto flex max-w-6x1 flex-wrap gap-1 px-4">
+                <ul className="mx-auto flex max-w-6xl flex-wrap gap-1 px-4">
                     {links.map((link) => (
                         <li key={link.href}>
                             <Link href={link.href} className="block px-3 py-2 text-sm font-semibold hover:bg-white/15">

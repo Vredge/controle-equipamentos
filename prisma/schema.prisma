@@ -47,7 +47,6 @@ enum StatusAtendimento {
   PRONTO_RETIRADA
   ENTREGUE
   BAIXA
-  PENDENTE
   RECEBIDO
   CONCLUIDO
   CANCELADO
@@ -122,7 +121,7 @@ model Equipamento {
   marca               String?
   modelo              String?
   patrimonio          String?           @unique
-  numSerial           String?
+  numeroSerie         String?
   secretariaId        Int
   secretaria          Secretaria        @relation(fields: [secretariaId], references: [id])
   unidadeId           Int?
@@ -136,7 +135,7 @@ model Equipamento {
   sistemaOperacional  String?
 
   criadoPorId         Int
-  criadopPor          User              @relation("EquipamentoCriadoPor", fields: [criadoPorId], references: [id])
+  criadoPor          User              @relation("EquipamentoCriadoPor", fields: [criadoPorId], references: [id])
 
   createdAt           DateTime          @default(now())
   updatedAt           DateTime          @updatedAt

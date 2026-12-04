@@ -17,7 +17,7 @@ export async function exigirUsuario(): Promise<UsuarioLogado> {
         where: { id: Number(sessao.user.id) },
         select: { id: true, nome: true, email: true, role: true, ativo: true },
     })
-    if (!usuario || usuario.ativo) redirect("/login?desativado=1");
+    if (!usuario || !usuario.ativo) redirect("/login?desativado=1");
 
     return { id: usuario.id, nome: usuario.nome, email: usuario.email, role: usuario.role};
 }

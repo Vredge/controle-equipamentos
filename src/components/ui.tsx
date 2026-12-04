@@ -57,7 +57,7 @@ export function SeloStatus({ status }: { status: StatusAtendimento }) {
 
 export function Aviso({tipo, children}: {tipo: "erro" | "sucesso"; children: React.ReactNode}) {
     const cores = tipo === "erro"
-    ? "border-red-300 bg-red text-red-800"
+    ? "border-red-300 bg-red-50 text-red-800"
     : "border-emerald-300 bg-emerald-50 text-emerald-800";
     return(
         <p role={tipo === "erro" ? "alert": "status"} className={`rounded-md-border px-3 py-2 text-sm ${cores}`}>
@@ -69,7 +69,7 @@ export function Aviso({tipo, children}: {tipo: "erro" | "sucesso"; children: Rea
 export function Titulo({ children, sub }: { children: React.ReactNode; sub?: React.ReactNode }) {
     return (
         <div className="mb-6">
-            <h1 className="text-2x1 font-bold text-primaria-escura">
+            <h1 className="text-2xl font-bold text-primaria-escura">
                 {children}
             </h1>
             {sub && <p className="mt-1 text-sm text-gray-600">{sub}</p>}

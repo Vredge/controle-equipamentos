@@ -91,7 +91,7 @@ export function numeroAtendimento(id: number) {
 }
 
 // Função que formata data para padrão nacional brasileiro: dia/mês/ano.
-export function FormatarData(data: Date | null| undefined, comHora = false) {
+export function formatarData(data: Date | null| undefined, comHora = false) {
     if (!data) return "-";
     return data.toLocaleString("pt-Br", {
         timeZone: "America/Sao_paulo",

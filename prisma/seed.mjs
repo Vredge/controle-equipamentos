@@ -1,9 +1,5 @@
-import { Prisma } from "@prisma/client";
-import { PrismaClient } from "@prisma/client/extension";
+import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import { error } from "console";
-import { create } from "domain";
-import { email } from "zod";
 
 const prisma = new PrismaClient();
 
@@ -43,10 +39,11 @@ async function main(){
     for (const nome of SECRETARIAS) {
         await prisma.secretarias.upsert({where:{ nome }, update: {}, create: { nome } });
     }
-
+        // console.log(`Seed concluído: admin ${ADMIN_EMAIL} e ${SECRETARIAS.length} secretarias.`);
 }
 
-main().catch((erro) => {
+main()
+    .catch((erro) => {
     console.error(erro);
     process.exit(1);
 }).finally(()=> prisma.$disconnect());
