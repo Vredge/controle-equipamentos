@@ -41,22 +41,22 @@ enum TipoServico {
 }
 
 enum StatusAtendimento {
+  RECEBIDO
   EM_ANALISE
   EM_SERVICO
   AGUARDANDO_PECA
   PRONTO_RETIRADA
   ENTREGUE
   BAIXA
-  RECEBIDO
-  CONCLUIDO
   CANCELADO
 }
 
 enum TipoMovimentacao {
   ENTRADA
-  EM_ANDAMENTO
   DIAGNOSTICO
-  TipoServicoPECA
+  SERVICO
+  PECA
+  STATUS
   NOTA
   SAIDA
 }
@@ -65,7 +65,6 @@ enum StatusPeca {
   PENDENTE
   RECEBIDA
   SOLICITADA
-  CONCLUIDA
   CANCELADA
 }
 

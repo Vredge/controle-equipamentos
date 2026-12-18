@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 const SECRETARIAS = [
     "Administração",
     "Agricultura",
-    "Assistência Cultural",
+    "Assistência Social",
     "Cultura",
     "Educação",
     "Esporte e Lazer",
@@ -39,7 +39,7 @@ async function main(){
     for (const nome of SECRETARIAS) {
         await prisma.secretarias.upsert({where:{ nome }, update: {}, create: { nome } });
     }
-        // console.log(`Seed concluído: admin ${ADMIN_EMAIL} e ${SECRETARIAS.length} secretarias.`);
+        console.log(`Seed concluído: admin ${ADMIN_EMAIL} e ${SECRETARIAS.length} secretarias.`);
 }
 
 main()

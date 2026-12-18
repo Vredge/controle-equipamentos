@@ -1,0 +1,174 @@
+PENDÊNCIAS - Controle de Equipamentos TI
+Varredura de 04/12/2026, recriada em 11/12/2026 (o código não mudou nesse intervalo)
+Branch test, último commit 25d3817 "CORRIGE MUITA COISA ERRADA"
+Situação: Etapa 4 (Login), ainda no "Teste se funcionou".
+
+Legenda:  [ ] a fazer    (guia X.Y) = seção do PDF para comparar
+
+======================================================================
+0. JÁ CORRIGIDO (não precisa mexer)
+======================================================================
+- globals.css: prefixo das cores no @theme
+- formulario-login.tsx: classe font-semibold
+- sessao.ts: a condição do "ativo"
+- seed.mjs: import do PrismaClient e imports soltos
+- ui.tsx: cor do Aviso e o text-2xl do Titulo
+- (sistema)/layout.tsx: text-white no header e max-w-6xl
+- (sistema)/page.tsx: text-2xl
+- next.config.ts: Referrer-Policy
+- schema.prisma: numeroSerie, criadoPor e o PENDENTE do StatusAtendimento
+- auth.ts: limite de volta para 5
+- tsc e lint passando (mas leia o item 1.5: o tsc está "enganado")
+
+======================================================================
+1. MONTAR O AMBIENTE EM CASA (antes de tudo)
+======================================================================
+[ ] 1.1  Clonar ou atualizar o projeto e ficar na branch test:
+           git clone https://github.com/Vredge/controle-equipamentos.git
+           cd controle-equipamentos
+           git checkout test
+         (se já tiver clonado:  git checkout test  e depois  git pull)
+
+[ ] 1.2  Conferir o Node (o mesmo do trabalho: 24.x):   node -v
+         Depois:   npm install
+
+[ ] 1.3  O .env NÃO vai pelo Git (está no .gitignore, de propósito).
+         Crie o .env em casa com as mesmas 6 variáveis:
+           DATABASE_URL, AUTH_SECRET, AUTH_TRUST_HOST,
+           ADMIN_NOME, ADMIN_EMAIL, ADMIN_PASSWORD   (guia 2.2 e 4.1)
+         Pode gerar um AUTH_SECRET novo em casa (comando da 4.1).
+         Detalhe: no .env do trabalho há um espaço depois de "DATABASE_URL=".
+         Funciona, mas deixe sem espaço, como no guia.
+         NUNCA mande o .env pelo Git, WhatsApp ou e-mail.
+
+[ ] 1.4  Ligar o Docker Desktop e esperar "Engine running". Depois:
+           docker compose up -d
+           docker ps          -> equipamentos_db_dev com "Up"
+
+[ ] 1.5  O banco do trabalho está SEM NENHUMA TABELA (conferido em 04/12),
+         e o de casa também nasce vazio. Por isso a ordem é:
+           a) fazer primeiro a seção 3 (schema), com o banco ainda vazio
+           b) npx prisma db push
+           c) npx prisma generate   (com o "npm run dev" PARADO)
+           d) npm run seed          (só depois de corrigir a seção 2)
+           e) npm run db:studio     -> conferir admin e 12 secretarias
+         Pergunta para pensar: se não existem tabelas, o que acontecia
+         em cada tentativa de login até agora?
+
+======================================================================
+2. FAZ O LOGIN FUNCIONAR (Etapa 4)
+======================================================================
+[ ] 2.1  prisma/seed.mjs, linha do for das secretarias  (guia 4.7)
+         Como o Prisma chama o modelo "Secretaria" no cliente?
+         Compare com a linha do prisma.user logo acima.
+
+[ ] 2.2  prisma/seed.mjs, lista SECRETARIAS
+         Uma secretaria está com o nome diferente da lista do guia.
+
+[ ] 2.3  prisma/seed.mjs, final do main()
+         O console.log de "Seed concluído" está comentado. Sem ele você
+         não sabe se o seed terminou bem. Por que foi comentado?
+
+[ ] 2.4  src/proxy.ts, matcher  (guia 4.5)
+         - Entre "api/auth" e "api/health" ainda falta um caractere.
+           O que esse caractere significa dentro de (?! ... )?
+         - Agora um item aparece repetido na lista.
+         Pergunta: com o texto atual, /api/auth/... passa pelo proxy?
+         E o /api/health, que o Docker vai usar na Etapa 10?
+
+[ ] 2.5  Testes da Etapa 4 (http://localhost:3000, não pelo IP da rede):
+         1. sem login, a página leva para /login
+         2. senha errada mostra "E-mail ou senha inválidos."
+         3. seis senhas erradas mostram "Muitas tentativas"
+         4. o admin entra no Painel, com o nome e "(Admin)" no cabeçalho
+         5. no Studio, o senhaHash começa com $2b$12$
+         6. o "Sair" volta para o login
+
+======================================================================
+3. SCHEMA (fazer ANTES do db push, enquanto o banco está vazio)
+======================================================================
+[ ] 3.1  prisma/schema.prisma, enum StatusAtendimento  (guia 2.3)
+         Ainda tem 2 valores que não existem no guia.
+
+[ ] 3.2  enum TipoMovimentacao
+         Tem 2 valores estranhos (um parece colagem que deu errado)
+         e faltam 3 do guia. As actions das Etapas 7 e 8 usam esses 3.
+
+[ ] 3.3  enum StatusPeca
+         Tem 1 valor a mais que o guia.
+
+[ ] 3.4  model Unidade
+         Tem um campo OBRIGATÓRIO que o guia não tem. O formulário da
+         Etapa 9 não vai preencher esse campo. Remova, ou torne opcional
+         e combine com o supervisor.
+
+         Obs.: se alguma diferença dos itens 3.1 a 3.4 foi DECISÃO sua,
+         anote e fale com o supervisor antes. Se foi engano, alinhe com o guia.
+
+[ ] 3.5  src/lib/rotulos.ts  (guia 3.3)
+         Depois do generate, o tsc VAI reclamar daqui, e isso é bom.
+         - STATUS e COR_STATUS ainda têm o PENDENTE, que você já tirou
+           do schema. O tsc só não reclamou porque o cliente do Prisma
+           foi gerado antes da mudança.
+         - TIPOS_MOVIMENTACAO e STATUS_PECA precisam seguir o schema novo.
+         - STATUS_MOVIMENTACAO: falta 1 item. O comentário do guia
+           explica quais ficam de fora e por quê.
+
+======================================================================
+4. VISUAL (o tsc não pega classe errada do Tailwind)
+======================================================================
+[ ] 4.1  src/components/ui.tsx, Aviso
+         Ainda há duas classes grudadas por um hífen no className do <p>.
+[ ] 4.2  src/app/(sistema)/layout.tsx, botão Sair
+         O hover perdeu a transparência (compare com a 4.9).
+         Texto claro sobre fundo branco = some.
+[ ] 4.3  src/app/(sistema)/page.tsx
+         Troque o texto provisório antes de mostrar para alguém.
+
+======================================================================
+5. ARRUMAÇÃO
+======================================================================
+[ ] 5.1  Colocar o dotenv no package.json (o prisma.config.ts depende dele):
+           npm install -D dotenv
+[ ] 5.2  Repositório Git vazio na pasta de cima
+         (D:\controle-equipamentos-ctic\.git, branch master, sem commits).
+         Só no computador do trabalho. Remover a pasta .git DE CIMA,
+         nunca a de dentro de controle-equipamentos. Antes, confirme com:
+           git -C D:/controle-equipamentos-ctic log
+         (deve dizer "does not have any commits yet")
+[ ] 5.3  Mensagens de commit: prefira descrever o que mudou
+         ("Etapa 4: corrige seed e matcher do proxy").
+
+======================================================================
+6. FECHAMENTO DA ETAPA 4
+======================================================================
+[ ] npx tsc --noEmit
+[ ] npm run lint
+[ ] npm run build
+[ ] git add .   e   git commit -m "Etapa 4: login"
+[ ] git push   (para o trabalho receber o que você fez em casa)
+
+======================================================================
+7. LEMBRETES PARA ETAPAS FUTURAS
+======================================================================
+- Etapa 10 (Dockerfile): considerar o prisma.config.ts e o dotenv;
+  trocar node:20-slim pelo Node usado no desenvolvimento.
+- Depois de QUALQUER mudança no schema: db push, depois generate,
+  e reiniciar o npm run dev.
+- Avisos que podem ser ignorados: "Slow filesystem detected" e
+  "Experiments: serverActions".
+
+======================================================================
+8. SUGESTÕES PARA O SUPERVISOR
+======================================================================
+- O guia diz "Node 20 ou mais novo", mas fixa o Prisma 5.22, que quebra
+  no Node 23+.
+- Registrar a versão do Node no projeto (engines ou .nvmrc).
+- O guia não prevê o prisma.config.ts do Prisma 6+ (nem o dotenv).
+- Adicionar "postinstall": "prisma generate" no package.json, para não
+  esquecer de gerar o cliente depois de um npm install.
+- Avisar que o tsc NÃO pega classe errada do Tailwind nem enum trocado
+  de forma consistente. Um checklist de "conferir contra o guia" no fim
+  de cada etapa ajudaria.
+- Incluir no guia como montar o ambiente em outro computador
+  (.env fora do Git, banco nasce vazio: db push, generate, seed).
