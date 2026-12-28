@@ -48,7 +48,6 @@ enum StatusAtendimento {
   PRONTO_RETIRADA
   ENTREGUE
   BAIXA
-  CANCELADO
 }
 
 enum TipoMovimentacao {
@@ -102,11 +101,11 @@ model Secretaria {
 model Unidade {
   id                Int                 @id @default(autoincrement())
   nome              String
-  sigla             String
   secretariaId      Int
   secretaria        Secretaria          @relation(fields: [secretariaId], references: [id])
   ativa             Boolean             @default(true)
   createdAt         DateTime            @default(now())
+  // sigla             String
 
   equipamentos      Equipamento[]
   atendimentos      Atendimento[]

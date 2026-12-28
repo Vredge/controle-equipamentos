@@ -37,7 +37,7 @@ async function main(){
         },
     });
     for (const nome of SECRETARIAS) {
-        await prisma.secretarias.upsert({where:{ nome }, update: {}, create: { nome } });
+        await prisma.secretaria.upsert({where:{ nome }, update: {}, create: { nome } });
     }
         console.log(`Seed concluído: admin ${ADMIN_EMAIL} e ${SECRETARIAS.length} secretarias.`);
 }
